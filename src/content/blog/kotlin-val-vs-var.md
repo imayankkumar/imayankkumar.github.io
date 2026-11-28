@@ -184,6 +184,6 @@ So `List` means "you can't change it through this type". It doesn't promise that
 
 One more thing hides in the fixed code. On Android you'd pair the private `_state` with a public `val state: StateFlow<SearchState>`, so only this class can change it. That pattern is called a backing property, and it's the topic of the next post.
 
-If you want to test yourself, try the [val vs var interview questions](/interview/kotlin-val-vs-var/). This post is the tenth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [companion objects](/blog/kotlin-companion-object/).
+If you want to test yourself, try the [val vs var interview questions](/interview/kotlin-val-vs-var/). This post is the tenth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [companion objects](/blog/kotlin-companion-object/). Next: [What is the difference between a backing field and a backing property in Kotlin?](/blog/kotlin-backing-field-vs-backing-property/)
 
 Do you allow `var` in your data classes, or is it `val` only in your team?
