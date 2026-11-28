@@ -2,7 +2,7 @@
 title: "What Is the Difference Between val and var in Kotlin, and Is val Immutable?"
 description: "val vs var in Kotlin: why val is read-only and not immutable, how a val can still change, where const val fits, and the StateFlow bug this causes on Android."
 pubDate: 2026-11-28
-linkedinUrl: "https://www.linkedin.com/posts/mayankkumar-mk_androiddev-kotlin-androiddevelopment-share-7532480786114101249-hp30/"
+linkedinUrl: "https://www.linkedin.com/posts/mayankkumar-mk_androiddev-kotlin-androiddevelopment-share-7532493486001135616-xnQo/"
 xUrl: "https://x.com/bymayankkumar/status/2126714398450586110"
 tags: ["kotlin", "android", "val", "basics"]
 ogImage: "/og/kotlin-val-vs-var.jpg"
