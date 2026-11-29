@@ -129,7 +129,7 @@ One thing to know: the getter returns the field itself, not a wrapper. So the ca
 
 ## Which one should you use?
 
-| | Backing field | Backing property | Explicit backing field |
+| Feature | Backing field | Backing property | Explicit backing field |
 | --- | --- | --- | --- |
 | What is it? | Storage Kotlin creates | A private property you write, like `_uiState` | Storage with its own type, `field = ...` |
 | How do you reach it? | `field`, only in the getter or setter | By name, anywhere in the class | The property name, smart cast inside the class |

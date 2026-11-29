@@ -148,7 +148,7 @@ const val builtAt = System.currentTimeMillis()
 
 A `const val` must be at the top level, in an `object` or in a companion object. It only allows primitive types and `String`. The compiler copies its value into every place that reads it. When I read `MAX_RECENT + 1` from another function, the bytecode had the number `11` in it, with no field read at all.
 
-| | `var` | `val` | `const val` |
+| Feature | `var` | `val` | `const val` |
 | --- | --- | --- | --- |
 | Can you assign it again? | Yes | No | No |
 | When is the value set? | Any time | Once, when the code runs | When the code compiles |
