@@ -2,6 +2,8 @@
 title: "What Is the Difference Between a Backing Field and a Backing Property in Kotlin?"
 description: "Backing field vs backing property in Kotlin: what field is, why a setter can crash with StackOverflowError, the _uiState pattern, and Kotlin 2.4 explicit backing fields."
 pubDate: 2026-11-29
+linkedinUrl: "https://www.linkedin.com/posts/mayankkumar-mk_androiddev-kotlin-androiddevelopment-share-7532692736303419392-mNg0/"
+xUrl: "https://x.com/bymayankkumar/status/2126926261289361555"
 tags: ["kotlin", "android", "properties", "basics"]
 ogImage: "/og/kotlin-backing-field-vs-backing-property.jpg"
 ogImageAlt: "Title card: What is the difference between a backing field and a backing property in Kotlin? Tags: field, _uiState, asStateFlow()."
