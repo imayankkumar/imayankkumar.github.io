@@ -1,16 +1,20 @@
 ---
-// One post in the /blog/ list: cover, then date and reading time, title and a 3-line summary (same order as the home cards).
+// One post in the /blog/ grid: cover on top, then series label, date and reading time, title and a 3-line summary.
 import { Image } from "astro:assets"
 import { postUrl, formatDate, readingTime, type Post } from "../../lib/blog"
 
 interface Props {
   post: Post
+  /** Series label, e.g. "Stage 1 · Kotlin and DSA basics". */
+  label?: string
+  /** Load the cover right away (first row, above the fold). */
+  eager?: boolean
 }
 
-const { post } = Astro.props
+const { post, label, eager = false } = Astro.props
 ---
 
-<li class:list={["card", { "post-card--cover": post.data.cover }]}>
+<li class="card post-card">
   {
     post.data.cover && (
       <a
@@ -25,12 +29,14 @@ const { post } = Astro.props
           alt=""
           widths={[480, 960, 1440]}
           quality={90}
-          sizes="(min-width: 720px) 340px, 100vw"
+          sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+          loading={eager ? "eager" : "lazy"}
         />
       </a>
     )
   }
   <div class="post-card__text">
+    {label && <p class="post-card__label">{label}</p>}
     <p class="card__meta">
       <time datetime={post.data.pubDate.toISOString()}
         >{formatDate(post.data.pubDate)}</time
@@ -45,8 +51,41 @@ const { post } = Astro.props
 </li>
 
 <style>
-  li {
+  .post-card {
+    display: flex;
+    flex-direction: column;
     margin: 0;
+    padding: 0;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+  }
+
+  .post-card:hover {
+    border-color: var(--color-primary);
+  }
+
+  .post-card__cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .post-card__text {
+    padding: var(--space-4) var(--space-6) var(--space-6);
+  }
+
+  .post-card__label {
+    margin-bottom: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary-text);
+  }
+
+  .post-card__text .card__meta {
+    margin-bottom: var(--space-2);
   }
 
   /* Keep cards the same height: summary shows at most 3 lines. */
@@ -56,34 +95,6 @@ const { post } = Astro.props
     -webkit-line-clamp: 3;
     line-clamp: 3;
     overflow: hidden;
-  }
-
-  .post-card--cover {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  @media (min-width: 720px) {
-    .post-card--cover {
-      grid-template-columns: 340px minmax(0, 1fr);
-      gap: var(--space-6);
-      align-items: start;
-    }
-  }
-
-  .post-card__cover {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 2 / 1;
-    object-fit: cover;
-    object-position: top left;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-  }
-
-  .post-card__text .card__meta {
-    margin-bottom: var(--space-1);
   }
 
   .post-card__link:hover .card__title {
