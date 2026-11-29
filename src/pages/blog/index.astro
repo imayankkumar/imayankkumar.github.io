@@ -3,20 +3,30 @@ import BaseLayout from "../../layouts/BaseLayout.astro"
 import Container from "../../components/layout/Container.astro"
 import PostCard from "../../components/blog/PostCard.astro"
 import { getPublishedPosts, getRoadmapPosts } from "../../lib/blog"
-import { roadmapStages } from "../../data/roadmap"
+import { roadmapStages, type RoadmapStage } from "../../data/roadmap"
 
+// Newest first. Learning order lives on /roadmap/, so this page doesn't repeat it.
 const posts = await getPublishedPosts()
 const roadmapPosts = await getRoadmapPosts()
 
-// Roadmap posts are grouped by stage, in learning order. Everything else is newest first.
-const stageGroups = roadmapStages
-  .map((stage) => ({
-    stage,
-    posts: stage.topics.flatMap((t) => roadmapPosts.get(t.id) ?? []),
-  }))
-  .filter((group) => group.posts.length > 0)
-const inStages = new Set(stageGroups.flatMap((g) => g.posts.map((p) => p.id)))
-const otherPosts = posts.filter((p) => !inStages.has(p.id))
+// Each roadmap post gets its stage as a series label on the card.
+const stageOf = new Map<string, RoadmapStage>()
+for (const stage of roadmapStages) {
+  for (const topic of stage.topics) {
+    const post = roadmapPosts.get(topic.id)
+    if (post) stageOf.set(post.id, stage)
+  }
+}
+
+// The stage a reader would follow next: the first one that isn't finished.
+const currentStage = roadmapStages.find(
+  (stage) =>
+    stage.topics.some((t) => roadmapPosts.has(t.id)) &&
+    !stage.topics.every((t) => roadmapPosts.has(t.id))
+)
+const publishedInStage = currentStage
+  ? currentStage.topics.filter((t) => roadmapPosts.has(t.id)).length
+  : 0
 ---
 
 <BaseLayout
@@ -43,74 +53,185 @@ const otherPosts = posts.filter((p) => !inStages.has(p.id))
           checked on the current Kotlin version. Roadmap posts also come with
           interview questions to test yourself.
         </p>
-
         {
-          posts.length === 0 ? (
-            <p class="page__section card__body">
-              The first post is on its way.
+          currentStage && (
+            <p class="blog-order">
+              Want them in learning order?{" "}
+              <a class="page__link" href={`/roadmap/#stage-${currentStage.number}`}>
+                Follow Stage {currentStage.number}: {currentStage.title}
+              </a>{" "}
+              ({publishedInStage} of {currentStage.topics.length} topics published)
             </p>
-          ) : (
-            <>
-              {stageGroups.map(({ stage, posts: stagePosts }) => (
-                <section
-                  class="page__section"
-                  aria-labelledby={`stage-${stage.number}-heading`}
-                >
-                  <h2
-                    id={`stage-${stage.number}-heading`}
-                    class="page__section-title"
-                  >
-                    Android Roadmap · Stage {stage.number}: {stage.title}
-                  </h2>
-                  <p class="post-group__meta">
-                    In learning order · {stagePosts.length} of{" "}
-                    {stage.topics.length} topics published ·{" "}
-                    <a
-                      class="page__link"
-                      href={`/roadmap/#stage-${stage.number}`}
-                    >
-                      See the stage
-                    </a>
-                  </p>
-                  <ul class="post-list">
-                    {stagePosts.map((post) => (
-                      <PostCard post={post} />
-                    ))}
-                  </ul>
-                </section>
-              ))}
-              {otherPosts.length > 0 && (
-                <section class="page__section" aria-labelledby="other-heading">
-                  <h2 id="other-heading" class="page__section-title">
-                    {stageGroups.length > 0 ? "Other posts" : "All posts"}
-                  </h2>
-                  <ul class="post-list">
-                    {otherPosts.map((post) => (
-                      <PostCard post={post} />
-                    ))}
-                  </ul>
-                </section>
-              )}
-            </>
           )
         }
       </div>
+
+      {
+        posts.length === 0 ? (
+          <p class="page__section card__body">The first post is on its way.</p>
+        ) : (
+          <section class="page__section" aria-labelledby="posts-heading">
+            <div class="posts-head">
+              <h2 id="posts-heading" class="page__section-title">
+                All posts
+                <span class="posts-count" data-posts-count>
+                  {posts.length} posts, newest first
+                </span>
+              </h2>
+              {/* Shown by the script below, so the page works the same without JavaScript. */}
+              <div class="post-filter" data-post-filter hidden>
+                <input
+                  id="post-filter-input"
+                  class="post-filter__input"
+                  type="search"
+                  aria-label="Filter posts"
+                  aria-controls="posts-grid"
+                  placeholder="Filter posts, e.g. sealed or object"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+            </div>
+            <p class="post-filter__empty" data-post-filter-empty role="status" hidden>
+              No posts match. Try a shorter word, or see the{" "}
+              <a class="page__link" href="/roadmap/">roadmap</a> for topics
+              coming next.
+            </p>
+            <ul id="posts-grid" class="post-grid" data-post-grid>
+              {posts.map((post, i) => {
+                const stage = stageOf.get(post.id)
+                return (
+                  <PostCard
+                    post={post}
+                    label={stage ? `Stage ${stage.number} · ${stage.title}` : undefined}
+                    eager={i < 3}
+                  />
+                )
+              })}
+            </ul>
+          </section>
+        )
+      }
     </Container>
   </main>
 </BaseLayout>
 
+<script>
+  // Filters the cards by title, summary and series label as you type.
+  const box = document.querySelector<HTMLElement>("[data-post-filter]")
+  const input = box?.querySelector<HTMLInputElement>("input")
+  const cards = [
+    ...document.querySelectorAll<HTMLElement>("[data-post-grid] > li"),
+  ]
+  const empty = document.querySelector<HTMLElement>("[data-post-filter-empty]")
+  const count = document.querySelector<HTMLElement>("[data-posts-count]")
+  const total = cards.length
+  const allText = count?.textContent ?? ""
+
+  if (box && input && cards.length > 0) {
+    box.hidden = false
+    const texts = cards.map((card) => (card.textContent ?? "").toLowerCase())
+
+    input.addEventListener("input", () => {
+      const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+      let shown = 0
+      cards.forEach((card, i) => {
+        const match = words.every((w) => texts[i].includes(w))
+        card.hidden = !match
+        if (match) shown++
+      })
+      if (empty) empty.hidden = shown > 0
+      if (count) {
+        count.textContent =
+          words.length === 0 ? allText : `${shown} of ${total} posts`
+      }
+    })
+  }
+</script>
+
 <style>
-  .post-group__meta {
-    margin-top: var(--space-2);
+  .blog-order {
+    margin-top: var(--space-4);
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
   }
 
-  .post-list {
-    display: grid;
+  .posts-count {
+    margin-left: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-text-secondary);
+  }
+
+  .posts-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: var(--space-4);
-    margin: var(--space-6) 0 0;
+    margin-bottom: var(--space-6);
+  }
+
+  .posts-head .page__section-title {
+    margin-bottom: 0;
+  }
+
+  .post-filter {
+    flex: 1 1 18rem;
+    max-width: 24rem;
+  }
+
+  .post-filter[hidden] {
+    display: none;
+  }
+
+  .post-filter__input {
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    font: inherit;
+    font-size: var(--text-base);
+    color: var(--color-text);
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .post-filter__input::placeholder {
+    color: var(--color-text-secondary);
+  }
+
+  .post-filter__input:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-focus);
+  }
+
+  .post-filter__empty {
+    margin-bottom: var(--space-6);
+    color: var(--color-text-secondary);
+  }
+
+  .post-grid > :global(li[hidden]) {
+    display: none;
+  }
+
+  .post-grid {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  @media (min-width: 640px) {
+    .post-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .post-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 </style>
