@@ -130,26 +130,65 @@ public class UserRepository {
     kind: "ladder",
     topic: "lazy-vs-lateinit",
     level: "Mid",
+    page: {
+      slug: "kotlin-lazy-vs-lateinit",
+      title: "Kotlin lazy vs lateinit interview questions",
+      description: "Kotlin lazy vs lateinit interview questions: what by does, when each value is set, thread-safety modes, isInitialized, lateinit with Int, and the lazy view trap in a Fragment.",
+      intro: "One opener and four harder follow-ups. Each step builds on the last, the way a real interviewer digs.",
+      sayIt: "by hands a property's get and set to a delegate object. lazy is a delegate: the first read runs the block, saves the result, and later reads return it. It only works with val and is thread-safe by default with LazyThreadSafetyMode.SYNCHRONIZED. lateinit is not a delegate. It's a plain field for a non-null var that you promise to set before the first read, like a binding in onCreate or an @Inject field. Read it too early and you get UninitializedPropertyAccessException with the property name. It doesn't work with primitive or nullable types, and ::name.isInitialized checks it. Pick lazy when the object can make the value itself, lateinit when something outside hands it in. In a Fragment, don't lazy anything from the view, because the Fragment outlives its view.",
+    },
     steps: [
       {
         question: "What is the difference between lazy and lateinit?",
         junior: "lazy is for val and runs the block on first use. lateinit is for var that you assign later.",
-        senior: "lazy is a delegate: the value is computed once, on first read, and can't change. lateinit is a promise that a var will be assigned before it's read, which suits values set by a framework, like injected fields or test setup.",
+        senior: "lazy is a delegate: the first read runs the block and saves the value, so the property makes its own value, once. lateinit is a plain field for a non-null var that your code sets after the constructor, like a binding in onCreate, an @Inject field or a test object in @Before. lazy can't be read too early; lateinit throws UninitializedPropertyAccessException if you do.",
+        code: `private lateinit var binding: ActivityCheckoutBinding
+private val priceFormat by lazy { NumberFormat.getCurrencyInstance() }`,
+        trap: "Saying both are just \"late initialization\". The real difference is who sets the value.",
       },
       {
-        question: "What happens if you read a lateinit property before it is assigned?",
-        junior: "The app crashes.",
-        senior: "It throws UninitializedPropertyAccessException, which names the property. You can check first with this::name.isInitialized, but needing that check often means the design should use a nullable type or a constructor parameter.",
+        question: "What does by do, and how would you write your own delegate?",
+        senior: "With by, every read of the property calls the delegate's getValue() and every write calls setValue(). You implement ReadWriteProperty (or ReadOnlyProperty for a val), or write the two operator functions yourself. It's useful when many properties share the same get and set code, like reading and writing SharedPreferences. by viewModels() and by remember { } are delegates too.",
+        code: `class BooleanPref(
+    private val prefs: SharedPreferences,
+    private val key: String,
+) : ReadWriteProperty<Any?, Boolean> {
+    override fun getValue(thisRef: Any?, property: KProperty<*>) =
+        prefs.getBoolean(key, false)
+    override fun setValue(thisRef: Any?, property: KProperty<*>, value: Boolean) =
+        prefs.edit().putBoolean(key, value).apply()
+}
+
+var darkMode by BooleanPref(prefs, "dark_mode")`,
+        trap: "Thinking lateinit is a delegate. It isn't: no by, no delegate object, just a field with a null check in the getter.",
       },
       {
-        question: "Why can't you use lateinit with Int?",
-        junior: "Kotlin doesn't allow it for primitives.",
-        senior: "lateinit uses null in the backing field to mean \"not assigned yet\". An Int property compiles to a primitive int, which can't hold null, so there is no way to mark it as unassigned.",
-      },
-      {
-        question: "Is lazy thread-safe?",
+        question: "Is lazy thread-safe? What do the three modes do?",
         junior: "Yes.",
-        senior: "By default, yes: LazyThreadSafetyMode.SYNCHRONIZED locks so the block runs once. PUBLICATION lets several threads run it and keeps the first result. NONE skips locking, which is fine when only the main thread touches it.",
+        senior: "By default, yes: SYNCHRONIZED uses double-checked locking, so the block runs once and every thread sees the same value. After the first read there's no lock, just a volatile read. PUBLICATION lets several threads run the block at the same time and keeps one result, so the block must be safe to run twice. NONE has no lock and is only safe when one thread uses it. If the block throws, nothing is saved and the next read tries again.",
+        code: `val a by lazy { load() }                                  // SYNCHRONIZED
+val b by lazy(LazyThreadSafetyMode.PUBLICATION) { load() } // may run more than once
+val c by lazy(LazyThreadSafetyMode.NONE) { load() }        // one thread only`,
+        trap: "Switching everything to NONE for speed without measuring. The lock is only taken on the first read.",
+      },
+      {
+        question: "Why can't you use lateinit with Int, and how do you check if a lateinit is set?",
+        junior: "Kotlin doesn't allow it for primitives. You can use isInitialized.",
+        senior: "lateinit uses null in the field to mean \"not set yet\". An Int property compiles to a JVM int, which can't hold null, so the compiler rejects it. Use Delegates.notNull<Int>() or a default value. To check, use ::name.isInitialized, which only works where the field is reachable: the same class, an outer class, or the same file. Needing that check often means the value is optional and should be nullable.",
+        code: `lateinit var count: Int        // compile error
+var count: Int by Delegates.notNull()
+
+if (::binding.isInitialized) { /* safe to read */ }`,
+        trap: "Wrapping every read in isInitialized. That's a nullable type with extra steps.",
+      },
+      {
+        question: "Is this lazy safe in a Fragment?",
+        senior: "No. A Fragment outlives its view. When the user goes to another screen and comes back, the Fragment gets a new view, but lazy keeps the TextView from the first one. Updates go to a view nobody sees, and the old view stays in memory. A lateinit set in onViewCreated fixes the wrong view but still holds the old one while the Fragment is in the back stack. A nullable binding set in onViewCreated and cleared in onDestroyView fixes both.",
+        code: `// Keeps the first view forever
+private val totalText by lazy {
+    requireView().findViewById<TextView>(R.id.total)
+}`,
+        trap: "They're checking if you know lazy lives as long as the object, not as long as the view.",
       },
     ],
   },

@@ -156,6 +156,6 @@ Only if you're on Kotlin 2.4 or newer, and you're fine with the cast point above
 
 `field` is the storage behind one property, used inside its getter and setter. Write `field = value`, never the property's own name, or you get `StackOverflowError`. A backing property is a second, private property, used when the stored type should differ from the public one. Kotlin 2.4's explicit backing fields cover the `_uiState` case with one property, but they don't stop a cast like `asStateFlow()` does.
 
-If you want to test yourself, try the [backing field interview questions](/interview/kotlin-backing-field-vs-backing-property/). This post is the eleventh topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [val vs var](/blog/kotlin-val-vs-var/).
+If you want to test yourself, try the [backing field interview questions](/interview/kotlin-backing-field-vs-backing-property/). This post is the eleventh topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [val vs var](/blog/kotlin-val-vs-var/). Next: [What is the difference between lazy and lateinit in Kotlin, and what does by do?](/blog/kotlin-lazy-vs-lateinit/)
 
 Have you moved any `_uiState` to an explicit backing field yet, or are you still on the two-property pattern?
