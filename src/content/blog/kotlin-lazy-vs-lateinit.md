@@ -2,6 +2,8 @@
 title: "What Is the Difference Between lazy and lateinit in Kotlin, and What Does by Do?"
 description: "lazy vs lateinit in Kotlin: how by and delegated properties work, who sets the value, thread safety, isInitialized, a Fragment trap, and what the bytecode shows."
 pubDate: 2026-12-03
+linkedinUrl: "https://www.linkedin.com/posts/mayankkumar-mk_androiddev-kotlin-androiddevelopment-share-7533993839305347072-UWDv/"
+xUrl: "https://x.com/bymayankkumar/status/2128330889557852576"
 tags: ["kotlin", "android", "properties", "basics"]
 ogImage: "/og/kotlin-lazy-vs-lateinit.jpg"
 ogImageAlt: "Title card: What is the difference between lazy and lateinit in Kotlin, and what does by do? Tags: by lazy, lateinit, isInitialized."
