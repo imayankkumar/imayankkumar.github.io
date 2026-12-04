@@ -193,6 +193,61 @@ private val totalText by lazy {
     ],
   },
   {
+    id: "visibility-modifiers-ladder",
+    kind: "ladder",
+    topic: "visibility-modifiers",
+    level: "Mid",
+    page: {
+      slug: "kotlin-visibility-modifiers",
+      title: "Kotlin visibility modifiers interview questions",
+      description: "Kotlin visibility modifiers interview questions: public, private, protected and internal, top-level private, what a module is, tests and internal, and what internal becomes in bytecode.",
+      intro: "One opener and four harder follow-ups. Each step builds on the last, the way a real interviewer digs.",
+      sayIt: "Kotlin has four visibility modifiers. public is the default and means everyone. private means the same class, or the same file for top-level code. protected means the class and its subclasses, and it can't be used at the top level. internal means the same module, like one Gradle module, and tests in src/test of that module can use it too. Kotlin has no package-private. The JVM has no module rule, so internal compiles to public. Internal members of classes get the module name added, like sendRequest$network, but a top-level internal function keeps its name. Java doesn't check internal, so Java code can call it. @JvmSynthetic hides it from Java.",
+    },
+    steps: [
+      {
+        question: "What are the visibility modifiers in Kotlin, and which one is the default?",
+        junior: "public, private, protected and internal. The default is public.",
+        senior: "public is the default and means everyone. private means the same class, or the same file for a top-level declaration. protected means the class and its subclasses. internal means the same module. Unlike Java, there is no package-private, and the default is public, not package-only.",
+        code: `fun isSameEmail(a: String, b: String) = ...   // public by default
+private fun normalize(email: String) = ...      // this file only
+internal fun buildUserAgent(version: String) = ... // this module only`,
+        trap: "Saying the default is package-private, like Java.",
+      },
+      {
+        question: "What does private mean at the top of a file, and can you write protected there?",
+        senior: "A top-level private declaration can be used anywhere in that file and nowhere else, even in the same package. protected isn't allowed at the top level, because there is no class for a subclass to extend. The compiler says modifier 'protected' is not applicable to 'top level function'.",
+        code: `// EmailUtils.kt
+private fun normalize(email: String) = email.trim().lowercase()
+
+protected fun nope() = 1 // compile error`,
+        trap: "Thinking top-level private means \"private to the package\".",
+      },
+      {
+        question: "What is a module for internal, and can unit tests use internal code?",
+        junior: "A module is a Gradle module. Tests can use it.",
+        senior: "A module is a set of Kotlin files compiled together: a Gradle source set, a Maven project or an IntelliJ module. On Android, think of each Gradle module like :core:network. Tests in src/test of the same module can use its internal code, because Gradle passes the main code to the test compile as a friend. Another module, like :feature:checkout, gets a compile error.",
+        trap: "Thinking internal means \"same package\", or that it does anything in a single-module app.",
+      },
+      {
+        question: "What does internal look like in bytecode?",
+        senior: "The JVM only knows public, protected, package-private and private, so internal compiles to public. Internal members of a class or object get the module name added: sendRequest becomes sendRequest$network, and dashes in the module name become underscores. A top-level internal function keeps its plain name. Public members of an internal class keep their names too.",
+        code: `// Decompiled, module "network"
+public static final String buildUserAgent(String version)   // top level: same name
+public final String sendRequest$network(String path)        // class member: renamed`,
+        codeLang: "java",
+        trap: "Saying every internal function gets a mangled name. Top-level functions don't.",
+      },
+      {
+        question: "Can Java code call an internal function? How would you stop it?",
+        senior: "Yes. Only the Kotlin compiler checks internal. javac doesn't read Kotlin metadata, so Java in another module can call a top-level internal function by its plain name, and a member by its $module name. If Java must stay out, add @JvmSynthetic: javac then can't see the function, and Kotlin in the same module still calls it. None of this is security: reflection can reach everything.",
+        code: `@JvmSynthetic
+internal fun buildUserAgent(version: String) = "MyApp/$version"`,
+        trap: "Treating internal or private as a way to hide secrets.",
+      },
+    ],
+  },
+  {
     id: "data-class-ladder",
     kind: "ladder",
     topic: "data-classes",

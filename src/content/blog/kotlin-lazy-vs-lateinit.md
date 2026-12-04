@@ -206,6 +206,6 @@ No. If you need to check it often, the value is really optional, and a nullable 
 
 `lazy` makes the value once, on the first read, and is thread-safe by default. `lateinit` is a plain field you fill later, with a check that throws if you're too early. Pick `lazy` when the object can make the value itself, and `lateinit` when something outside hands it in. In a Fragment, don't `lazy` anything from the view.
 
-If you want to test yourself, try the [lazy vs lateinit interview questions](/interview/kotlin-lazy-vs-lateinit/). This post is the twelfth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [backing fields and backing properties](/blog/kotlin-backing-field-vs-backing-property/). If `val` and `var` are still fuzzy, start with [val vs var](/blog/kotlin-val-vs-var/).
+If you want to test yourself, try the [lazy vs lateinit interview questions](/interview/kotlin-lazy-vs-lateinit/). This post is the twelfth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [backing fields and backing properties](/blog/kotlin-backing-field-vs-backing-property/). If `val` and `var` are still fuzzy, start with [val vs var](/blog/kotlin-val-vs-var/). Next: [What is the difference between public, private, protected and internal in Kotlin?](/blog/kotlin-visibility-modifiers/)
 
 Which `lateinit` in your code would you turn into a `lazy`, or the other way around?
