@@ -194,6 +194,6 @@ Yes. An `object`'s `init` runs once, [the first time you use it](https://kotlinl
 
 `init` blocks and property initializers run together, from top to bottom. A property declared below an `init` block is still empty while that block runs, even if its type can't be null. A secondary constructor's body runs last. A parent's `init` runs before the child's properties are set. Keep `init` short, and declare properties above the code that reads them.
 
-If you want to test yourself, try the [init block interview questions](/interview/kotlin-init-block/). This post is the fourteenth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [visibility modifiers](/blog/kotlin-visibility-modifiers/).
+If you want to test yourself, try the [init block interview questions](/interview/kotlin-init-block/). This post is the fourteenth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [visibility modifiers](/blog/kotlin-visibility-modifiers/). Next: [What is a higher-order function in Kotlin?](/blog/kotlin-higher-order-functions/)
 
 Which `init` block in your code reads a property declared below it?
