@@ -261,6 +261,64 @@ HomeScreen() // title = null`,
     ],
   },
   {
+    id: "higher-order-functions-ladder",
+    kind: "ladder",
+    topic: "higher-order-functions",
+    level: "Mid",
+    page: {
+      slug: "kotlin-higher-order-functions",
+      title: "Kotlin higher-order function interview questions",
+      description: "Kotlin higher-order function interview questions: function types, what a lambda becomes in bytecode since Kotlin 2.0, boxing through Function1, capturing lambdas, and what inline changes.",
+      intro: "One opener and four harder follow-ups. Each step builds on the last, the way a real interviewer digs.",
+      sayIt: "A higher-order function takes a function as a parameter, returns one, or both. The parameter has a function type like (Int) -> Int. On the JVM that type becomes Function1<Integer, Integer>, and because Function1 is generic, an Int is boxed on the way in and unboxed on the way out. Since Kotlin 2.0, a lambda is compiled with invokedynamic: its body is a private static method and no extra class is generated. A lambda that captures nothing is one shared object. A lambda that captures a variable is a new object on every call. Marking the higher-order function inline copies the function and the lambda into the caller, so there is no object, no invoke call and no boxing. Keep inline for small functions that take a lambda.",
+    },
+    steps: [
+      {
+        question: "What is a higher-order function?",
+        junior: "A function that takes a lambda.",
+        senior: "A function that takes another function as a parameter, returns a function, or both. The parameter or return type is a function type, like (Int) -> Int. map, filter, setOnClickListener and launch are all higher-order functions. The benefit is that you write the fixed steps once and the caller passes in the part that changes.",
+        code: `fun finalPrice(price: Int, discount: (Int) -> Int): Int {
+    return discount(price)
+}
+
+finalPrice(80) { it - 10 }   // 70`,
+        trap: "Mixing up the lambda, which is the value, with the higher-order function, which takes it.",
+      },
+      {
+        question: "What does a function type like (Int) -> Int become in bytecode?",
+        senior: "An interface from the standard library, Function1<Integer, Integer>, with one method, invoke. Function0 is for no parameters, Function2 for two, and so on. Function1 is generic, so the Int is boxed into an Integer on the way in and unboxed on the way out. Some decompilers hide the Integer.valueOf call, but javap shows it.",
+        code: `// Kotlin 2.4.21, as javap shows it
+public static final int finalPrice(int price, Function1<? super Integer, Integer> discount) {
+    return ((Number) discount.invoke(Integer.valueOf(price))).intValue();
+}`,
+        codeLang: "java",
+        trap: "Reading a decompiled invoke(price) and saying the call costs nothing.",
+      },
+      {
+        question: "Is every lambda compiled into an anonymous class?",
+        senior: "Not since Kotlin 2.0. The compiler puts the lambda body in a private static method and creates the Function1 object at runtime with invokedynamic and LambdaMetafactory, so no extra class file is generated. -Xlambdas=class or @JvmSerializableLambda bring back the old class. A function reference like ::halfPrice still gets a small class in Kotlin 2.4.21. On Android, D8 turns invokedynamic lambdas back into classes when it builds the app.",
+        trap: "Giving the pre-2.0 answer, anonymous class, as if nothing changed.",
+      },
+      {
+        question: "Does a lambda create a new object every time?",
+        senior: "It depends on what it uses. A lambda that captures nothing is one object, created once and reused. A lambda that captures a local variable is a new object on every call, because the object has to hold that value.",
+        code: `fun noCapture() = finalPrice(80) { it / 2 }       // one shared object
+fun withCapture(off: Int) = finalPrice(80) { it - off } // new object per call`,
+        trap: "Saying lambdas are always free, or always allocate.",
+      },
+      {
+        question: "What does inline change, and when shouldn't you use it?",
+        senior: "inline copies the function and its lambda arguments into each call site. There is no Function1 object, no invoke call and no boxing. The lambda body runs on a local variable, so it isn't folded into one constant. Because the body is copied everywhere, keep inline for small functions that take a lambda. You also can't store an inline lambda parameter; the compiler asks for noinline.",
+        code: `inline fun applyToAll(prices: IntArray, rule: (Int) -> Int) {
+    for (i in prices.indices) prices[i] = rule(prices[i])
+}
+
+applyToAll(prices) { it - off }  // becomes a plain loop: prices[i] = prices[i] - off`,
+        trap: "Saying inline makes every function faster and should go everywhere.",
+      },
+    ],
+  },
+  {
     id: "visibility-modifiers-ladder",
     kind: "ladder",
     topic: "visibility-modifiers",
