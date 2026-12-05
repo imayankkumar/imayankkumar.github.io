@@ -47,6 +47,7 @@ export const roadmapStages: RoadmapStage[] = [
       { id: "backing-properties", title: "Backing fields and backing properties" },
       { id: "lazy-vs-lateinit", title: "lazy vs lateinit" },
       { id: "visibility-modifiers", title: "Visibility modifiers" },
+      { id: "init-blocks", title: "init blocks and initialization order" },
       { id: "higher-order-functions", title: "Higher-order functions and lambdas" },
       { id: "inline-and-reified", title: "inline and reified" },
       { id: "extensions-and-scope-functions", title: "Extension and scope functions" },
