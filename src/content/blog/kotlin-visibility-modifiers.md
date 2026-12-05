@@ -173,6 +173,6 @@ No. Visibility stops mistakes when you compile. It doesn't hide anything from so
 
 Start every declaration as `private` and open it only when you need to. Use `protected` for hooks you want subclasses to change. Use `internal` for code shared inside one Gradle module. Keep `public` for the API other modules should use. And remember that `internal` is checked by the Kotlin compiler only: in bytecode it is `public`, and Java can call it.
 
-If you want to test yourself, try the [visibility modifiers interview questions](/interview/kotlin-visibility-modifiers/). This post is the thirteenth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [lazy vs lateinit](/blog/kotlin-lazy-vs-lateinit/).
+If you want to test yourself, try the [visibility modifiers interview questions](/interview/kotlin-visibility-modifiers/). This post is the thirteenth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [lazy vs lateinit](/blog/kotlin-lazy-vs-lateinit/). Next: [When does the init block run in Kotlin?](/blog/kotlin-init-block/)
 
 Which public function in your code should really be `private` or `internal`?

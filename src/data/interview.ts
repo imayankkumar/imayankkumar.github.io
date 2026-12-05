@@ -193,6 +193,74 @@ private val totalText by lazy {
     ],
   },
   {
+    id: "init-blocks-ladder",
+    kind: "ladder",
+    topic: "init-blocks",
+    level: "Mid",
+    page: {
+      slug: "kotlin-init-block",
+      title: "Kotlin init block interview questions",
+      description: "Kotlin init block interview questions: when init runs, why a non-null property can be null inside it, lateinit in init, secondary constructors in bytecode, and open calls from a parent.",
+      intro: "One opener and four harder follow-ups. Each step builds on the last, the way a real interviewer digs.",
+      sayIt: "An init block runs every time an object is created, as part of the primary constructor. Properties in the class header are set first. Then property initializers and init blocks run from top to bottom, in the order they are written, mixed together. So a property declared below an init block is still empty, null or zero, while that block runs. A secondary constructor calls the primary one first, so its own body runs last. In bytecode there is no init method: the code sits inside the primary constructor, once. The parent class is set up before the child, so an open function called from the parent's init sees the child's properties empty.",
+    },
+    steps: [
+      {
+        question: "When does an init block run?",
+        junior: "When an object is created, after the constructor.",
+        senior: "Every time an object is created, as part of the primary constructor. Properties in the class header are set first. Then property initializers and init blocks run from top to bottom, in the order they are written, mixed together. A class can have any number of init blocks.",
+        code: `class Email(val value: String) {
+    init {
+        require("@" in value) { "Not an email: $value" }
+    }
+}`,
+        trap: "Saying init runs after all the properties are set. It runs between them.",
+      },
+      {
+        question: "How can a property of type String be null inside init?",
+        senior: "If it is declared below the init block, its line hasn't run yet, so the field still holds the JVM default, which is null. Reading it directly is a compile error (variable must be initialized), but reading it through a function call compiles and returns null. The fix is to declare properties above the init block that uses them.",
+        code: `class Profile(name: String) {
+    init { println(describe()) }      // greeting = null
+    val greeting: String = "Hi, $name"
+    fun describe() = "greeting = $greeting"
+}`,
+        trap: "Thinking Kotlin's null safety protects you during construction.",
+      },
+      {
+        question: "Can an init block read a lateinit property?",
+        senior: "It compiles, with no error and no warning. If nothing set the property yet, creating the object throws UninitializedPropertyAccessException. If the init block sets it first and reads it after, it works, and the compiler then says lateinit isn't needed.",
+        code: `class Settings {
+    lateinit var theme: String
+    init { println(theme) } // throws at runtime
+}`,
+        trap: "Saying it's a compile error.",
+      },
+      {
+        question: "With a secondary constructor, where does the init code end up in bytecode?",
+        senior: "Only in the primary constructor, once. There is no init() method. The secondary constructor calls this(...) first, so all init code runs, and then its own body runs. The compiler copies init code into a secondary constructor only when the class has no primary constructor and that constructor calls super(...).",
+        code: `// Decompiled
+public Download(String url) { super(); this.url = url; System.out.println("init: " + url); }
+public Download() { this("https://example.com/file.zip"); System.out.println("secondary body"); }`,
+        codeLang: "java",
+        trap: "Saying init is copied into every constructor.",
+      },
+      {
+        question: "What happens if a parent's init block calls an open function?",
+        senior: "The parent class is set up before any of the child's properties. If the parent's init calls an open function that the child overrides, the child's version runs while its properties are still empty, so a non-null String can come back null. The compiler doesn't warn. The Kotlin docs say to avoid open members in constructors, property initializers and init blocks.",
+        code: `open class Screen {
+    init { println("title = \${title()}") }
+    open fun title(): String = "Untitled"
+}
+class HomeScreen : Screen() {
+    private val name = "Home"
+    override fun title() = name
+}
+HomeScreen() // title = null`,
+        trap: "Calling open functions from a base class init block.",
+      },
+    ],
+  },
+  {
     id: "visibility-modifiers-ladder",
     kind: "ladder",
     topic: "visibility-modifiers",
