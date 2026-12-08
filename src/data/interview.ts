@@ -261,6 +261,63 @@ HomeScreen() // title = null`,
     ],
   },
   {
+    id: "inline-and-reified-ladder",
+    kind: "ladder",
+    topic: "inline-and-reified",
+    level: "Mid",
+    page: {
+      slug: "kotlin-inline-functions",
+      title: "Kotlin inline function interview questions",
+      description: "Kotlin inline function interview questions: what inline copies, when not to use it, non-local returns, suspend calls in repeat, noinline, crossinline and reified.",
+      intro: "One opener and four harder follow-ups. Each step builds on the last, the way a real interviewer digs.",
+      sayIt: "inline copies a function and its lambda arguments into each call site, so no lambda object is created and there is no invoke call. Use it for small functions that take a lambda. Don't use it for big functions, because the body is copied everywhere, or for functions without lambda parameters, where the compiler warns that the gain is insignificant. Inline functions can't be recursive or open, and a public one can't use private or internal code (mark internal code @PublishedApi to allow it). Because the lambda's code lands in the caller, it can use a non-local return and call suspend functions, which is why repeat and forEach work in coroutines. noinline keeps one lambda as an object you can store. crossinline lets a lambda run inside another object, like a Runnable, and blocks return in it. reified keeps a generic type at runtime and only works on inline functions.",
+    },
+    steps: [
+      {
+        question: "What does the inline keyword do?",
+        junior: "It makes a function faster.",
+        senior: "It asks the compiler to copy the function body and its lambda arguments into every call site. The source stays the same; only the compiled code changes. There is no lambda object and no invoke call. That matters most for small helpers called often, like a logging helper or map.",
+        code: `inline fun logDebug(enabled: Boolean, message: () -> String) {
+    if (enabled) println(message())
+}
+
+fun saveUser(name: String, enabled: Boolean) {
+    logDebug(enabled) { "Saving $name" }  // becomes: if (enabled) println("Saving " + name)
+}`,
+        trap: "Saying inline makes every function faster.",
+      },
+      {
+        question: "When should you not use inline?",
+        senior: "On big functions, because the body is copied into every call site and the app grows. On functions with no lambda parameter, because there is nothing to save; the compiler warns that the expected performance impact is insignificant. Inline functions also can't be recursive or open (both are compile errors in Kotlin 2.4.21), and a public inline function can't use private or internal code. To allow internal code, mark it @PublishedApi.",
+        trap: "Saying a recursive inline function only gives a warning, or that private inline functions are the problem. The real limit is public inline functions touching non-public code.",
+      },
+      {
+        question: "What can a lambda do only when it is passed to an inline function?",
+        senior: "Two things. It can use a plain return to leave the outer function, which is a non-local return. And it can call suspend functions when the caller is a suspend function, because after inlining the call is just a line in the caller. That is why repeat, forEach and map work inside coroutines without knowing about coroutines. The lambda is not a suspend lambda.",
+        code: `fun firstNegative(prices: List<Int>): Int? {
+    prices.forEach { if (it < 0) return it }  // leaves firstNegative
+    return null
+}`,
+        trap: "Saying repeat takes a suspend lambda.",
+      },
+      {
+        question: "What are noinline and crossinline for?",
+        senior: "inline applies to every lambda parameter by default. noinline keeps one lambda as a normal object, so you can store it or pass it on; by viewModels() marks its factory lambda noinline for this reason. crossinline is for a lambda you call inside another object, like a Runnable. That object may run after the caller has returned, so crossinline blocks return inside the lambda.",
+        code: `inline fun runLater(crossinline action: () -> Unit): Runnable =
+    Runnable { action() }`,
+        trap: "Mixing them up: noinline is about storing a lambda, crossinline is about returning from it.",
+      },
+      {
+        question: "What does reified do, and why does it need inline?",
+        senior: "Generic types are erased at runtime, so value is T doesn't compile in a normal generic function. An inline function is copied into each caller, where the real type is known, so it can mark T as reified and use is T, as T or T::class. by viewModels<MainViewModel>() and getSystemService<ConnectivityManager>() use this. Java can't call a function with a reified type parameter.",
+        code: `inline fun <reified T> List<Any>.countOf(): Int = count { it is T }
+
+listOf("Email", 42, "Phone").countOf<String>()  // 2`,
+        trap: "Saying reified works on any generic function.",
+      },
+    ],
+  },
+  {
     id: "higher-order-functions-ladder",
     kind: "ladder",
     topic: "higher-order-functions",

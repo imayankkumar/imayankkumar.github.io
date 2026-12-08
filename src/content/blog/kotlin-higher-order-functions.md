@@ -153,6 +153,6 @@ Mostly no. One detail differs. [D8](https://developer.android.com/tools/d8) is t
 
 A higher-order function takes or returns a function. In bytecode, `(Int) -> Int` becomes `Function1`, and every `Int` that goes through it is boxed. A lambda that captures a variable is a new object on each call. `inline` removes the object and the boxing, so use it for small helpers that take a lambda.
 
-If you want to test yourself, try the [higher-order function interview questions](/interview/kotlin-higher-order-functions/). This post is the fifteenth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [the init block](/blog/kotlin-init-block/).
+If you want to test yourself, try the [higher-order function interview questions](/interview/kotlin-higher-order-functions/). This post is the fifteenth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [the init block](/blog/kotlin-init-block/). Next: [When should you use inline functions in Kotlin?](/blog/kotlin-inline-functions/)
 
 Which helper in your code takes a lambda and runs inside a loop, and is it `inline`?
