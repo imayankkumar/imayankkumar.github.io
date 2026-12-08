@@ -2,6 +2,8 @@
 title: "What Is a Higher-Order Function in Kotlin?"
 description: "Kotlin higher-order functions explained simply: function types, passing and returning functions, what a lambda becomes in bytecode, and what inline changes."
 pubDate: 2026-12-05
+linkedinUrl: "https://www.linkedin.com/posts/mayankkumar-mk_androiddev-kotlin-androiddevelopment-share-7535336855010127873-j85t/"
+xUrl: "https://x.com/bymayankkumar/status/2129780439887843604"
 tags: ["kotlin", "android", "lambdas", "basics"]
 ogImage: "/og/kotlin-higher-order-functions.jpg"
 ogImageAlt: "Title card: What is a higher-order function in Kotlin? Tags: (Int) -> Int, { it / 2 }, ::halfPrice, inline."
