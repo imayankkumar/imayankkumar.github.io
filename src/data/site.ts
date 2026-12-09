@@ -24,7 +24,7 @@ export const site = {
  * show which placement brings signups. Keep placement names short and stable.
  */
 export function newsletterLink(
-  placement: "post" | "interview" | "interview-index" | "roadmap" | "roadmap-note" | "home" | "footer",
+  placement: "post" | "interview" | "interview-index" | "roadmap" | "roadmap-note" | "home" | "footer" | "traps",
 ) {
   return `${site.newsletter}?utm_source=imayankkumar.com&utm_medium=website&utm_campaign=${placement}`
 }

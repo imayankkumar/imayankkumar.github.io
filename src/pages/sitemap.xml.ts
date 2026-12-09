@@ -3,7 +3,7 @@ import { getPublishedPosts, getRoadmapPosts, postUrl } from "../lib/blog"
 import { interviewCards } from "../data/interview"
 
 // Static pages, interview ladder pages, plus every published post.
-const pages = ["/", "/about/", "/projects/", "/roadmap/", "/interview/", "/resume/", "/contact/"]
+const pages = ["/", "/about/", "/projects/", "/roadmap/", "/interview/", "/kotlin-interview-traps/", "/resume/", "/contact/"]
 
 export const GET: APIRoute = async ({ site }) => {
   const posts = await getPublishedPosts()
