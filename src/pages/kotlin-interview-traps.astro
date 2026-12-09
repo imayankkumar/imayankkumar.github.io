@@ -11,24 +11,24 @@ const groups: { title: string; questions: string[] }[] = [
     "questions": [
       "A Kotlin app crashes with a NullPointerException, but the code has no !!. How?",
       "What happens if a parent's init block calls an open function?",
-      "This setter crashes the first time it runs. Why?",
-      "What goes wrong with this code after a few app updates?"
+      "Why does a property setter crash with StackOverflowError the first time it runs?",
+      "You save an enum's ordinal and parse server values with valueOf(). What goes wrong after a few app updates?"
     ]
   },
   {
     "title": "Screens that don't update",
     "questions": [
-      "The cart screen doesn't update. Why?",
-      "You add a Cancelled state. Which function still compiles?",
-      "This code adds a listener and later removes it. Why does the listener keep running?",
+      "You add an item to the cart's list and copy() the state. Why doesn't the screen update?",
+      "You add a Cancelled state to a sealed interface. Which when expression still compiles?",
+      "You add a listener with object : and later remove it the same way. Why does it keep running?",
       "Can reading the same val property twice give two different values?"
     ]
   },
   {
     "title": "Leaks and lifetimes",
     "questions": [
-      "Does this leak the Activity? Would making StatusUpdater a nested class fix it?",
-      "Is this lazy safe in a Fragment?"
+      "Does an inner class listener leak the Activity? Would a nested class fix it?",
+      "Is a by lazy view property safe in a Fragment?"
     ]
   },
   {
@@ -105,8 +105,7 @@ const signup = newsletterLink("traps")
         </section>
 
         <p class="traps__more">
-          Want the full ladders now? Every topic has an
-          <a class="page__link" href="/interview/">interview page</a> with the follow-ups, free to read.
+          Want the full ladders now? Every topic has an <a class="page__link" href="/interview/">interview page</a> with the follow-ups, free to read.
         </p>
       </div>
     </Container>
