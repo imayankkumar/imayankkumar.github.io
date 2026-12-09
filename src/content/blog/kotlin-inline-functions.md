@@ -2,6 +2,8 @@
 title: "When Should You Use inline Functions in Kotlin?"
 description: "Kotlin inline functions explained simply: what inline copies into your code, when it helps, when it hurts, and what noinline, crossinline and reified do."
 pubDate: 2026-12-08
+linkedinUrl: "https://www.linkedin.com/posts/mayankkumar-mk_androiddev-kotlin-androiddevelopment-share-7536102931989737472-GSAn/"
+xUrl: "https://x.com/bymayankkumar/status/2130505218224009352"
 tags: ["kotlin", "android", "lambdas", "basics"]
 ogImage: "/og/kotlin-inline-functions.jpg"
 ogImageAlt: "Title card: When should you use inline functions in Kotlin? Tags: inline, noinline, crossinline, reified."

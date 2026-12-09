@@ -2,6 +2,9 @@
 title: "When Does the init Block Run in Kotlin?"
 description: "Kotlin init blocks explained simply: when they run, why the order of properties matters, lateinit in init, secondary constructors, and parent classes."
 pubDate: 2026-12-05
+featuredIn:
+  - name: "Android Weekly #756"
+    url: "https://androidweekly.net/issues/issue-756"
 linkedinUrl: "https://www.linkedin.com/posts/mayankkumar-mk_androiddev-kotlin-androiddevelopment-share-7534886178647453696-ELOm/"
 xUrl: "https://x.com/bymayankkumar/status/2129121919530311795"
 tags: ["kotlin", "android", "constructors", "basics"]

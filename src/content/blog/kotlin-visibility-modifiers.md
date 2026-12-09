@@ -2,6 +2,9 @@
 title: "What Is the Difference Between public, private, protected and internal in Kotlin?"
 description: "Kotlin visibility modifiers explained simply: public, private, protected and internal, what a module is, and what internal becomes in JVM bytecode."
 pubDate: 2026-12-04
+featuredIn:
+  - name: "Android Weekly #756"
+    url: "https://androidweekly.net/issues/issue-756"
 linkedinUrl: "https://www.linkedin.com/posts/mayankkumar-mk_androiddev-kotlin-androiddevelopment-share-7534650418052726784-v5pH/"
 xUrl: "https://x.com/bymayankkumar/status/2128885893394243732"
 tags: ["kotlin", "android", "visibility", "basics"]
