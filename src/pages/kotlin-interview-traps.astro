@@ -1,0 +1,188 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import Container from "../components/layout/Container.astro"
+import { newsletterLink } from "../data/site"
+
+// Signup page for the "15 Kotlin Interview Traps" PDF. The PDF itself is in
+// public/downloads/ and its link goes out in the Substack welcome email.
+const groups: { title: string; questions: string[] }[] = [
+  {
+    "title": "Crashes and surprise nulls",
+    "questions": [
+      "A Kotlin app crashes with a NullPointerException, but the code has no !!. How?",
+      "What happens if a parent's init block calls an open function?",
+      "This setter crashes the first time it runs. Why?",
+      "What goes wrong with this code after a few app updates?"
+    ]
+  },
+  {
+    "title": "Screens that don't update",
+    "questions": [
+      "The cart screen doesn't update. Why?",
+      "You add a Cancelled state. Which function still compiles?",
+      "This code adds a listener and later removes it. Why does the listener keep running?",
+      "Can reading the same val property twice give two different values?"
+    ]
+  },
+  {
+    "title": "Leaks and lifetimes",
+    "questions": [
+      "Does this leak the Activity? Would making StatusUpdater a nested class fix it?",
+      "Is this lazy safe in a Fragment?"
+    ]
+  },
+  {
+    "title": "What the compiler really does",
+    "questions": [
+      "A helper always throws, but after calling it the compiler still says the value can be null. Why?",
+      "Why does sendOtp show up as sendOtp-JkvqDOU in the bytecode? Can Java call it?",
+      "Can Java code call an internal function? How would you stop it?",
+      "Does a lambda create a new object every time?",
+      "What can a lambda do only when it is passed to an inline function?"
+    ]
+  }
+]
+
+const signup = newsletterLink("traps")
+---
+
+<BaseLayout
+  title="15 Kotlin Interview Traps (PDF) · Mayank Kumar"
+  description="15 Kotlin interview follow-up questions that are real Android bugs: crashes, screens that don't update, leaks and compiler surprises. Each with the code, the trap and the senior answer."
+>
+  <main class="page">
+    <Container>
+      <div class="page__inner traps">
+        <p class="page__eyebrow">Interview prep · PDF</p>
+        <h1 class="page__title">15 Kotlin Interview Traps</h1>
+        <p class="page__lead">
+          The follow-up questions that go past the textbook answer. Most of them are real Android
+          bugs: a crash, a screen that doesn't update, or a leak. Each one has the code, the trap
+          and the senior answer.
+        </p>
+
+        <div class="traps__cta">
+          <a class="traps__button" href={signup} target="_blank" rel="noopener noreferrer">
+            Get the PDF by email
+          </a>
+          <p class="traps__note">
+            Subscribe to my weekly email and the PDF link arrives in the welcome email. 18 pages.
+            Unsubscribe any time.
+          </p>
+        </div>
+
+        <div class="traps__preview">
+          <img
+            src="/downloads/kotlin-interview-traps-cover.png"
+            width="794"
+            height="1123"
+            alt="Cover: 15 Kotlin Interview Traps, by Mayank Kumar."
+            loading="eager"
+          />
+          <img
+            src="/downloads/kotlin-interview-traps-page.png"
+            width="794"
+            height="1123"
+            alt="Sample page: Trap 09, Does this leak the Activity? Code, the trap, and the senior answer."
+            loading="lazy"
+          />
+        </div>
+
+        <section class="page__section" aria-labelledby="inside">
+          <h2 class="page__section-title" id="inside">What's inside</h2>
+          {
+            groups.map((g) => (
+              <div class="traps__group">
+                <h3 class="traps__group-title">{g.title}</h3>
+                <ol class="traps__list">
+                  {g.questions.map((q) => (
+                    <li>{q}</li>
+                  ))}
+                </ol>
+              </div>
+            ))
+          }
+        </section>
+
+        <p class="traps__more">
+          Want the full ladders now? Every topic has an
+          <a class="page__link" href="/interview/">interview page</a> with the follow-ups, free to read.
+        </p>
+      </div>
+    </Container>
+  </main>
+</BaseLayout>
+
+<style>
+  .traps__cta {
+    margin-top: var(--space-6);
+  }
+
+  .traps__button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    color: #fff;
+    background: var(--color-primary-solid);
+    text-decoration: none;
+    transition: background-color 150ms ease;
+  }
+
+  .traps__button:hover {
+    background: var(--color-primary-solid-hover);
+  }
+
+  .traps__button:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  .traps__note {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .traps__preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+
+  .traps__preview img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+  }
+
+  .traps__group + .traps__group {
+    margin-top: var(--space-6);
+  }
+
+  .traps__group-title {
+    font-size: var(--text-base);
+    font-weight: 650;
+    color: var(--color-text);
+  }
+
+  .traps__list {
+    margin-top: var(--space-2);
+    padding-left: 1.25rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  .traps__list li + li {
+    margin-top: var(--space-1);
+  }
+
+  .traps__more {
+    margin-top: var(--space-8);
+    color: var(--color-text-secondary);
+  }
+</style>
