@@ -7,8 +7,6 @@ ogImage: "/og/will-ai-replace-android-developers.jpg"
 ogImageAlt: "Title card: Will AI replace Android developers? Tags: write code, find the problem, prove it works."
 cover: "../../assets/blog/covers/will-ai-replace-android-developers.png"
 coverAlt: "Title card: Will AI replace Android developers? Tags: write code, find the problem, prove it works."
-roadmap:
-  topic: ai-and-android-work
 ---
 
 > **In short:** AI will take over a lot of the typing in Android work. It won't replace the developer who decides what to build and proves it works. If your value is knowing APIs, that part is shrinking. If your value is finding problems and checking fixes, AI makes you faster.
