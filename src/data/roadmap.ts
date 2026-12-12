@@ -158,6 +158,7 @@ export const roadmapStages: RoadmapStage[] = [
       { id: "mobile-system-design", title: "Mobile system design" },
       { id: "sync-and-failure", title: "Sync and failure handling" },
       { id: "android-internals", title: "Android internals" },
+      { id: "ai-and-android-work", title: "Where AI fits in Android work" },
     ],
   },
 ]
