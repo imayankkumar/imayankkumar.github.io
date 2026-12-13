@@ -2,6 +2,8 @@
 title: "Will AI Replace Android Developers?"
 description: "AI can now write most Android screens. It still can't pick the right problem or prove a fix works on a real phone. What changes for Android developers, and what to learn."
 pubDate: 2026-12-13
+linkedinUrl: "https://www.linkedin.com/posts/mayankkumar-mk_androiddev-ai-androiddevelopment-share-7537601863047618560-N-xR/"
+xUrl: "https://x.com/bymayankkumar/status/2131969864810332618"
 tags: ["android", "ai", "career", "compose"]
 ogImage: "/og/will-ai-replace-android-developers.jpg"
 ogImageAlt: "Title card: Will AI replace Android developers? Tags: write code, find the problem, prove it works."
