@@ -120,7 +120,15 @@ The copied code checks only `instanceof List`. The list has numbers, not text, b
 No. `T::class.java` becomes `DetailActivity.class`, and `is T` becomes a plain `instanceof`. You can use reflection with the class if you want, but `reified` itself doesn't.
 
 **Why does `as? T` need reified?**
-Without `reified`, `T` is gone, so `as? T` has nothing to check. `"Hello"` cast to `Int` comes back as `"Hello"`, not null, and the app crashes later, far from the cast. With `reified`, [`as?`](/blog/kotlin-null-safety/) returns null as you expect.
+Without `reified`, `T` is gone, so `as? T` has nothing to check:
+
+```kotlin
+fun <T> Any.castOrNull(): T? = this as? T  // warning: unchecked cast
+
+val result: Any? = "Hello".castOrNull<Int>()  // "Hello", not null
+```
+
+You asked for an `Int` and got a `String` back. Store it in an `Int?` instead, and the app crashes on that line with a `ClassCastException`. Add `inline` and `reified`, and [`as?`](/blog/kotlin-null-safety/) returns null as you expect.
 
 **Does reified make my app bigger?**
 A little, because the body is copied into every call. Keep it to one line that calls a normal function taking a `Class`. That is how [`getSystemService<T>()`](https://github.com/androidx/androidx/blob/androidx-main/core/core/src/main/java/androidx/core/content/Context.kt) works: one line that passes `T::class.java` to `ContextCompat.getSystemService`. Java code can still call the normal function.
