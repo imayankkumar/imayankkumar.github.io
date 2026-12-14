@@ -153,6 +153,6 @@ Yes, unless it has a `reified` type parameter. The compiler still creates a norm
 
 `inline` copies a function and its lambdas into the caller. Use it for small functions that take a lambda, or when you need `reified`. It also lets a lambda use `return` and call suspend functions. Use `noinline` to keep a lambda you store, and `crossinline` for a lambda you call inside another object. Skip `inline` for big functions and functions without lambdas.
 
-If you want to test yourself, try the [inline function interview questions](/interview/kotlin-inline-functions/). This post is the sixteenth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [higher-order functions](/blog/kotlin-higher-order-functions/).
+If you want to test yourself, try the [inline function interview questions](/interview/kotlin-inline-functions/). This post is the sixteenth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [higher-order functions](/blog/kotlin-higher-order-functions/). Next: [What does reified do in Kotlin?](/blog/kotlin-reified/)
 
 Which helper in your code takes a lambda, and is it `inline`?
