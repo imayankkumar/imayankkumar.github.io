@@ -9,6 +9,7 @@ cover: "../../assets/blog/covers/kotlin-reified.png"
 coverAlt: "Title card: What does reified do in Kotlin? Tags: <T>, reified, is T, typeOf."
 roadmap:
   topic: reified-type-parameters
+  code: true
 ---
 
 > **In short:** `reified` lets an inline function use its type `T` at runtime, so `T::class`, `is T` and `as T` work. The compiler does it by writing the real class, like `DetailActivity`, into every place you call the function.

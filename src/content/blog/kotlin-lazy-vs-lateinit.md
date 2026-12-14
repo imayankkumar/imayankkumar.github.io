@@ -11,6 +11,7 @@ cover: "../../assets/blog/covers/kotlin-lazy-vs-lateinit.png"
 coverAlt: "Title card: What is the difference between lazy and lateinit in Kotlin, and what does by do? Tags: by lazy, lateinit, isInitialized."
 roadmap:
   topic: lazy-vs-lateinit
+  code: true
 ---
 
 > **In short:** `by` hands a property's get and set to another object, called a delegate. `lazy` is a delegate that runs your block on the first read and keeps the result. `lateinit` is a plain field you promise to fill before the first read.

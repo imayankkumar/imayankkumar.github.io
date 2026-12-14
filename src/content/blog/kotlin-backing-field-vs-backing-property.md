@@ -11,6 +11,7 @@ cover: "../../assets/blog/covers/kotlin-backing-field-vs-backing-property.png"
 coverAlt: "Title card: What is the difference between a backing field and a backing property in Kotlin? Tags: field, _uiState, asStateFlow()."
 roadmap:
   topic: backing-properties
+  code: true
 ---
 
 > **In short:** A backing field is the storage Kotlin creates for a property. You reach it with `field` inside that property's getter or setter. A backing property is a second, private property you write yourself, like `_uiState`, when the stored value needs a different type than the one you show. Since Kotlin 2.4, an explicit backing field does the most common backing-property job in one declaration.

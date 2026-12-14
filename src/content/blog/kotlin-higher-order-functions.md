@@ -11,6 +11,7 @@ cover: "../../assets/blog/covers/kotlin-higher-order-functions.png"
 coverAlt: "Title card: What is a higher-order function in Kotlin? Tags: (Int) -> Int, { it / 2 }, ::halfPrice, inline."
 roadmap:
   topic: higher-order-functions
+  code: true
 ---
 
 > **In short:** A higher-order function is a function that takes another function as a parameter, returns one, or both. The lambda you pass is an object at runtime, and an `Int` that goes through it is boxed. Marking the higher-order function `inline` removes both.

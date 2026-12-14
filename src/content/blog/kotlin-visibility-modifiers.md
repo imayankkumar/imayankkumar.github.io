@@ -14,6 +14,7 @@ cover: "../../assets/blog/covers/kotlin-visibility-modifiers.png"
 coverAlt: "Title card: What is the difference between public, private, protected and internal in Kotlin? Tags: private, protected, internal, public."
 roadmap:
   topic: visibility-modifiers
+  code: true
 ---
 
 > **In short:** A visibility modifier decides who can use a class, function or property. `public` is the default and means everyone. `private` means the same class, or the same file for top-level code. `protected` means the class and its subclasses. `internal` means the same module.
