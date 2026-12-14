@@ -261,6 +261,58 @@ HomeScreen() // title = null`,
     ],
   },
   {
+    id: "reified-type-parameters-ladder",
+    kind: "ladder",
+    topic: "reified-type-parameters",
+    level: "Mid",
+    page: {
+      slug: "kotlin-reified",
+      title: "Kotlin reified interview questions",
+      description: "Kotlin reified interview questions: type erasure, replacing ::class.java with reified, what the compiled code shows, nested generics like List<String>, and the limits.",
+      intro: "One opener and four harder follow-ups. Each step builds on the last, the way a real interviewer digs.",
+      sayIt: "Generic types are erased on the JVM, so a plain T can't be used in T::class or is T. reified lets an inline function use T at runtime: the compiler copies the body into each call and writes the real class where T was. So context.open<DetailActivity>() compiles to startActivity(new Intent(context, DetailActivity.class)), with no reflection and no Class parameter. Without reified, as? T checks nothing and a wrong type gets through. The generic part inside T is still erased: isType<List<String>>(listOf(1, 2)) returns true, with no warning. typeOf<T>() keeps the whole type, which is how kotlinx.serialization handles List<User>. reified only works on inline functions, the caller must pass a real type (not a plain T), T() is not allowed, and Java can't call the function.",
+    },
+    steps: [
+      {
+        question: "Why can't a normal generic function use T::class or value is T?",
+        junior: "Because Kotlin doesn't allow it.",
+        senior: "Because generic types are erased on the JVM. List<String> and List<Int> are both just List at runtime, and inside a normal fun <T> open() nobody remembers what T was. So T::class gives cannot use 'T' as reified type parameter, and value is T gives cannot check for instance of erased type 'T'. The old way around it is to pass a Class<T> yourself.",
+        trap: "Saying Kotlin keeps generic types at runtime.",
+      },
+      {
+        question: "How would you write open<DetailActivity>() to start a screen?",
+        senior: "Make it inline and mark T as reified, so T::class.java is allowed. The bound T : Activity means only activities can be passed. Without reified, the caller has to pass DetailActivity::class.java at every call.",
+        code: `inline fun <reified T : Activity> Context.open() {
+    startActivity(Intent(this, T::class.java))
+}
+
+context.open<DetailActivity>()`,
+        trap: "Writing it as a normal generic function and expecting T::class.java to compile.",
+      },
+      {
+        question: "What does the compiled code look like at the call site?",
+        senior: "inline copies the body into the caller, and reified replaces T with the real class while copying. open<DetailActivity>() becomes the same line you would write by hand, and open<SettingsActivity>() elsewhere gets SettingsActivity.class. There is no reflection and no hidden Class parameter. The function itself still exists in the class file with a placeholder, marked synthetic, so Java can't call it.",
+        code: `// open<DetailActivity>() copied into the caller (Kotlin 2.4.21, decompiled)
+context.startActivity(new Intent(context, DetailActivity.class));`,
+        codeLang: "java",
+        trap: "Saying reified uses reflection, or that the function disappears from the class file.",
+      },
+      {
+        question: "Does reified keep List<String> at runtime?",
+        senior: "Only partly. T itself is real, but its own type arguments are still erased. isType<List<String>>(listOf(1, 2)) returns true, because the check is only instanceof List, and there is no warning. Writing listOf(1, 2) is List<String> directly is a compile error, so reified can hide a mistake. T::class gives just List. typeOf<T>() keeps the whole type, which is why kotlinx.serialization builds its serializer from typeOf<T>() and decodeFromString<List<User>>() works.",
+        code: `inline fun <reified T> isType(value: Any): Boolean = value is T
+
+isType<List<String>>(listOf(1, 2))  // true, but these are numbers`,
+        trap: "Saying reified keeps every generic type, nested ones included.",
+      },
+      {
+        question: "What are the limits of reified?",
+        senior: "It only works on inline functions; a normal function or a class gives only type parameters of inline functions can be reified. The caller must pass a real type: calling it with a plain T gives cannot use 'T' as reified type parameter, so reified spreads up the chain. T() is not allowed, because reified gives you the class, not a constructor. Java can't call it. And the body is copied into every call, so keep it to one line that calls a normal function taking a Class, the way getSystemService<T>() calls ContextCompat.getSystemService(this, T::class.java).",
+        trap: "Saying you can create an instance with T().",
+      },
+    ],
+  },
+  {
     id: "inline-and-reified-ladder",
     kind: "ladder",
     topic: "inline-and-reified",
