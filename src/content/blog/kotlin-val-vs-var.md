@@ -11,6 +11,7 @@ cover: "../../assets/blog/covers/kotlin-val-vs-var.png"
 coverAlt: "Title card: What is the difference between val and var in Kotlin, and is val immutable? Tags: val, var, const val."
 roadmap:
   topic: val-vs-var
+  code: true
 ---
 
 > **In short:** `var` can be given a new value. `val` can't. But `val` only locks the name, not the object behind it. A `val` list can still grow, and a `val` property can return a new value each time you read it. That's why Kotlin calls `val` read-only, not immutable.
