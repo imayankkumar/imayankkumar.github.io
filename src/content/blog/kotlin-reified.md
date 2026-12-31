@@ -137,6 +137,6 @@ A little, because the body is copied into every call. Keep it to one line that c
 
 Generic types are erased, so a plain `T` has no class at runtime. `reified` works because the compiler copies an inline function into each caller and writes the real class there. Use it to replace `::class.java` arguments and for `is T` and `as? T`. Remember that the part inside `T`, like `<String>` in `List<String>`, is still erased, and use `typeOf<T>()` when you need it.
 
-If you want to test yourself, try the [reified interview questions](/interview/kotlin-reified/). This post is the seventeenth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [inline functions](/blog/kotlin-inline-functions/).
+If you want to test yourself, try the [reified interview questions](/interview/kotlin-reified/). This post is the seventeenth topic in Stage 1 of my [Android roadmap](/roadmap/). The previous one is [inline functions](/blog/kotlin-inline-functions/). Next: [What is a fun interface in Kotlin?](/blog/kotlin-fun-interface/)
 
 Where in your code do you still pass `::class.java` by hand?
