@@ -51,6 +51,7 @@ export const roadmapStages: RoadmapStage[] = [
       { id: "higher-order-functions", title: "Higher-order functions and lambdas" },
       { id: "inline-and-reified", title: "inline functions" },
       { id: "reified-type-parameters", title: "reified type parameters" },
+      { id: "fun-interfaces", title: "fun interfaces and SAM conversion" },
       { id: "extensions-and-scope-functions", title: "Extension and scope functions" },
       { id: "collections-vs-sequences", title: "Collections vs Sequences" },
       { id: "dsa-in-kotlin", title: "DSA in Kotlin: 12 patterns" },

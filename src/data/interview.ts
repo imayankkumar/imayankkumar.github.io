@@ -261,6 +261,57 @@ HomeScreen() // title = null`,
     ],
   },
   {
+    id: "fun-interfaces-ladder",
+    kind: "ladder",
+    topic: "fun-interfaces",
+    level: "Mid",
+    page: {
+      slug: "kotlin-fun-interface",
+      title: "Kotlin fun interface interview questions",
+      description: "Kotlin fun interface interview questions: SAM conversion, why your own interface needs fun, the compiled code, the Handler removeCallbacks trap, and fun interface vs function type.",
+      intro: "One opener and four harder follow-ups. Each step builds on the last, the way a real interviewer digs.",
+      sayIt: "A SAM interface has exactly one abstract function. SAM conversion lets you pass a lambda where such an interface is expected. Java interfaces like Runnable and View.OnClickListener get it for free; a Kotlin interface needs the fun modifier, added in Kotlin 1.4. @FunctionalInterface doesn't do it, and abstract classes never get it. Since Kotlin 1.5 the conversion compiles to invokedynamic with no extra class file, and a fun interface keeps an Int as a plain int, while (Int) -> Unit boxes it. Each conversion makes a new object, so passing a () -> Unit value to postDelayed and then removeCallbacks removes nothing; create the Runnable once. Use a function type for simple callbacks, and a fun interface when it needs a name, extra functions, Java callers or no boxing.",
+    },
+    steps: [
+      {
+        question: "What is a SAM interface, and why does setOnClickListener { } work?",
+        junior: "Because Kotlin supports lambdas.",
+        senior: "SAM means Single Abstract Method: an interface with exactly one function without a body, like Runnable or View.OnClickListener. Kotlin converts a lambda into an object of that interface, which is called SAM conversion. For Java interfaces it always works, so you don't need object : View.OnClickListener { override fun onClick(...) }. It only works for interfaces, not abstract classes.",
+        trap: "Saying setOnClickListener takes a Kotlin function type.",
+      },
+      {
+        question: "You declare your own listener interface and the lambda doesn't compile. Why, and how do you fix it?",
+        senior: "A plain Kotlin interface doesn't get SAM conversion. Mark it fun interface (Kotlin 1.4+). It must have exactly one abstract function; other functions with a body are fine, but no abstract properties and no type parameter on the abstract function. Putting Java's @FunctionalInterface on a Kotlin interface doesn't help: the lambda still fails with argument type mismatch.",
+        code: `fun interface OnRetryListener {
+    fun onRetry(attempt: Int)
+}
+
+errorView.setOnRetryListener { attempt -> retry(attempt) }`,
+        trap: "Saying @FunctionalInterface enables SAM conversion for a Kotlin interface.",
+      },
+      {
+        question: "What does a SAM conversion compile to?",
+        senior: "Since Kotlin 1.5 it uses invokedynamic with LambdaMetafactory: the lambda body becomes a private static method and the interface object is created at runtime, with no extra class file. Older versions made an anonymous class, and D8 still turns indy into small classes on Android. A fun interface keeps primitives: onRetry(int) takes a plain int, while (Int) -> Unit goes through Function1 and boxes it.",
+        trap: "Saying every SAM lambda becomes an anonymous inner class in your build.",
+      },
+      {
+        question: "Why does this removeCallbacks call not remove the refresh?",
+        senior: "refresh is a () -> Unit, not a Runnable. Every time it's passed where a Runnable is expected, Kotlin wraps it in a new Runnable. postDelayed gets one object and removeCallbacks gets another, and removeCallbacks looks for the exact object posted, so nothing is removed and there is no warning. Create it once with Runnable { loadNews() } and pass that. For a task that reposts itself, use object : Runnable, because this inside a lambda is the outer class.",
+        code: `val refresh = { loadNews() }
+handler.postDelayed(refresh, 30_000)
+handler.removeCallbacks(refresh)  // removes nothing
+
+val refresh = Runnable { loadNews() }  // fix: one object`,
+        trap: "Saying the same lambda variable always gives the same Runnable.",
+      },
+      {
+        question: "When do you choose a fun interface over a function type?",
+        senior: "Use a function type like (Int) -> Unit when you just need any function with that shape; it's lighter to write and works with lambdas and references. Use a fun interface when the callback needs a name in errors and Java, extra functions with a body, Java callers (a (String) -> Unit parameter forces Java to return Unit.INSTANCE), or no boxing on a call that runs very often.",
+        trap: "Saying a fun interface is always better, or that a function type works the same from Java.",
+      },
+    ],
+  },
+  {
     id: "reified-type-parameters-ladder",
     kind: "ladder",
     topic: "reified-type-parameters",
