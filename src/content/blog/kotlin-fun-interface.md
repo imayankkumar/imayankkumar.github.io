@@ -2,6 +2,8 @@
 title: "What Is a fun interface in Kotlin?"
 description: "Kotlin fun interface explained simply: function type vs fun interface, what SAM conversion is, why your own interface needs fun, one Handler trap, and which one to pick."
 pubDate: 2027-01-01
+linkedinUrl: "https://www.linkedin.com/posts/mayankkumar-mk_androiddev-kotlin-androiddevelopment-share-7544782696712044545-T0V7/"
+xUrl: "https://x.com/bymayankkumar/status/2139016176592396702"
 tags: ["kotlin", "android", "lambdas", "basics"]
 ogImage: "/og/kotlin-fun-interface.jpg"
 ogImageAlt: "Title card: What is a fun interface in Kotlin? Tags: fun interface, Runnable { }, object :."
