@@ -11,6 +11,7 @@ cover: "../../assets/blog/covers/kotlin-fun-interface.png"
 coverAlt: "Title card: What is a fun interface in Kotlin? Tags: fun interface, Runnable { }, object :."
 roadmap:
   topic: fun-interfaces
+  code: true
 ---
 
 > **In short:** A `fun interface` is an interface with only one function to fill in. The `fun` keyword lets callers pass a lambda (a block of code in `{ }`) instead of writing a whole class. Turning that lambda into an interface object is called SAM conversion.
