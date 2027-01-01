@@ -11,6 +11,7 @@ cover: "../../assets/blog/covers/kotlin-inline-functions.png"
 coverAlt: "Title card: When should you use inline functions in Kotlin? Tags: inline, noinline, crossinline, reified."
 roadmap:
   topic: inline-and-reified
+  code: true
 ---
 
 > **In short:** Use `inline` on small functions that take a lambda. The compiler copies the function and the lambda into every place you call it, so no lambda object is created. Skip it for big functions and for functions with no lambda parameter.

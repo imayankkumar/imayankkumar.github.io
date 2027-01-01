@@ -11,6 +11,7 @@ cover: "../../assets/blog/covers/kotlin-companion-object.png"
 coverAlt: "Title card: What is a companion object in Kotlin, and how is it different from static? Tags: companion object, @JvmStatic, const val."
 roadmap:
   topic: companion-objects
+  code: true
 ---
 
 > **In short:** a companion object is an object that lives inside a class. You call its members with the class name, like `Otp.parse("482913")`, the way you'd call `static` in Java. But it is a real object: it can implement an interface and you can pass it around. Kotlin creates it once, the first time the class is used.

@@ -14,6 +14,7 @@ cover: "../../assets/blog/covers/kotlin-init-block.png"
 coverAlt: "Title card: When does the init block run in Kotlin? Tags: init, constructor, this(...), lateinit."
 roadmap:
   topic: init-blocks
+  code: true
 ---
 
 > **In short:** An `init` block runs every time you create an object, as part of the primary constructor. Property initializers and `init` blocks run from top to bottom, in the order you wrote them. A secondary constructor's own body runs after all of them.
